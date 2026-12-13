@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Kẹo Xuân Sắc — Mini Game MDmedical®</title>
+    <meta name="description" content="Mini game Kẹo Xuân Sắc — Giao thời Xuân Sắc cùng MDmedical®." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+    <!-- Ambient Floating Petals -->
+    <div class="petals-layer" id="petals-layer" aria-hidden="true"></div>
+
+    <!-- Top Brand Bar -->
+    <header class="topbar">
+        <a href="../index.html" class="brand-lockup" title="Về trang chủ Giao thời Xuân Sắc">
+            <span class="brand-wordmark">MDmedical<sup>®</sup></span>
+            <span class="brand-divider"></span>
+            <span class="brand-campaign">Kẹo Xuân Sắc</span>
+        </a>
+
+        <div class="topbar-actions">
+            <button type="button" class="btn-icon" id="btn-sound" aria-label="Bật/tắt âm thanh" title="Âm thanh">
+                🔊
+            </button>
+            <button type="button" class="btn-secondary btn-sm" id="btn-rules">
+                Luật chơi
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Game Stage -->
+    <main class="game-shell">
+        <section class="game-hero-header">
+            <div class="hero-eyebrow">✦ Đặc quyền thư giãn MDmedical 2026–2027</div>
+            <h1 class="game-title">Giao thời Xuân Sắc</h1>
+        </section>
+
+        <div class="hud-bar">
+            <div class="hud-card">
+                <span class="hud-label">Điểm số</span>
+                <span class="hud-value" id="score">0</span>
+            </div>
+            <div class="hud-card hud-card--gold">
+                <span class="hud-label">Lượt còn lại</span>
+                <span class="hud-value" id="moves">20</span>
+            </div>
+            <div class="hud-card">
+                <span class="hud-label">Kỷ lục</span>
+                <span class="hud-value" id="best-score">0</span>
+            </div>
+        </div>
+
+        <!-- Game Board -->
+        <div class="board-frame">
+            <div class="board-inner">
+                <div class="grid" id="grid" role="grid" aria-label="Bảng kẹo 8x8"></div>
+                <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+                <div class="banner-toast" id="banner-toast" aria-live="polite"></div>
+            </div>
+        </div>
+
+        <!-- Special Candy Quick Legend -->
+        <div class="legend-strip" aria-label="Hướng dẫn kẹo đặc biệt">
+            <div class="legend-item">
+                <span class="legend-badge legend-striped">═</span>
+                <span><strong>Ăn 4:</strong> Kẹo Sọc (Nổ cả hàng/cột)</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-badge legend-wrapped">✦</span>
+                <span><strong>Chữ L / T:</strong> Kẹo Bọc (Nổ vùng 3×3)</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-badge legend-bomb">❋</span>
+                <span><strong>Ăn 5:</strong> Ngọc Ngũ Sắc (Xóa hết 1 màu)</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Rules Modal -->
+    <div class="modal-backdrop" id="rules-modal" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+            <button type="button" class="modal-close" id="btn-close-rules" aria-label="Đóng">×</button>
+            <div class="modal-eyebrow">Hướng dẫn chuẩn Candy</div>
+            <h2 class="modal-title" id="rules-title">Luật chơi Kẹo Xuân Sắc</h2>
+            <ul class="rules-list">
+                <li>
+                    <strong>Ghép 3 viên cùng màu:</strong> Kéo thả, vuốt hoặc chạm 2 viên kề nhau để tạo hàng ngang/dọc
+                    từ 3 viên trở lên.
+                </li>
+                <li>
+                    <strong>Ăn 4 viên thẳng hàng → Kẹo Sọc:</strong> Kích hoạt sẽ quét nổ toàn bộ 1 hàng hoặc 1 cột.
+                </li>
+                <li>
+                    <strong>Ăn chữ L hoặc chữ T → Kẹo Bọc:</strong> Kích hoạt sẽ tạo vụ nổ lan rộng vùng
+                    <strong>3×3</strong> xung quanh.
+                </li>
+                <li>
+                    <strong>Ăn 5 viên thẳng hàng → Ngọc Ngũ Sắc:</strong> Đổi chỗ với bất kỳ viên kẹo nào để xóa sạch
+                    toàn bộ kẹo màu đó trên bàn!
+                </li>
+                <li>
+                    <strong>Kết hợp 2 kẹo đặc biệt:</strong> Sọc + Sọc nổ chữ thập; Sọc + Bọc nổ 3 hàng &amp; 3 cột; Bọc
+                    + Bọc nổ 5×5; Ngọc Ngũ Sắc + Kẹo Sọc/Bọc biến toàn bộ màu đó thành kẹo đặc biệt; 2 Ngọc Ngũ Sắc xóa
+                    sạch cả bàn!
+                </li>
+            </ul>
+            <button type="button" class="btn-primary modal-cta" id="btn-start-playing">Đã hiểu, chơi ngay!</button>
+        </div>
+    </div>
+
+    <!-- Game Over / Out of Moves Modal -->
+    <div class="modal-backdrop" id="gameover-modal" hidden>
+        <div class="modal-card gameover-card" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+            <div class="modal-eyebrow" id="gameover-eyebrow">Hết lượt chơi hôm nay</div>
+            <h2 class="modal-title" id="gameover-title">Rạng rỡ Xuân Sắc</h2>
+            <div class="gameover-stats">
+                <div class="gameover-stat">
+                    <span>Điểm hôm nay</span>
+                    <strong id="final-score">0</strong>
+                </div>
+                <div class="gameover-stat">
+                    <span>Kỷ lục cao nhất</span>
+                    <strong id="final-best">0</strong>
+                </div>
+            </div>
+
+            <div class="bonus-quests" id="bonus-quests">
+                <p class="bonus-hint">Nhận thêm lượt chơi hôm nay (mỗi nhiệm vụ 1 lần/ngày):</p>
+                    href="https://www.google.com/maps/place/Ph%C3%B2ng+Kh%C3%A1m+Da+Li%E1%BB%85u+H%C3%A0+N%E1%BB%99i+MDmedical+-+B%C3%A1c+S%C4%A9+Quang,+7+Ng.+64+P.+L%C3%AA+Tr%E1%BB%8Dng+T%E1%BA%A5n,+Ph%C6%B0%C6%A1ng+Li%E1%BB%87t,+H%C3%A0+N%E1%BB%99i+100000,+Vi%E1%BB%87t+Nam/@20.9990344,105.8278644,16z/data=!4m6!3m5!1s0x3135ac6244d8efcb:0x5de130cf60f949b0!8m2!3d20.9990344!4d105.8278644!16s%2Fg%2F11gg97yc10?hl=vi-VN&gl=vn&g_ep=Eg1tbF8yMDI2MTIwOF8wIJvbDyoASAJQAg%3D%3D"
+                    target="_blank" rel="noopener noreferrer" class="btn-bonus btn-bonus--google" id="btn-bonus-google">
+                    <span>⭐ Đánh giá Google Map</span>
+                    <strong class="bonus-tag">+10 lượt</strong>
+                </a>
+                <a href="https://zalo.me/app/link/dsyi2gaj6c" target="_blank" rel="noopener noreferrer"
+                    class="btn-bonus btn-bonus--zalo" id="btn-bonus-zalo">
+                    <span>💬 Follow Zalo MDmedical</span>
+                    <strong class="bonus-tag">+10 lượt</strong>
+                </a>
+            </div>
+
+            <p class="daily-done-note" id="daily-done-note" hidden>
+                Bạn đã sử dụng hết lượt chơi hôm nay. Hẹn gặp lại bạn vào ngày mai với 20 lượt mới!
+            </p>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
