@@ -295,8 +295,25 @@
     });
   });
 
+  const OFFER_SCROLL_TARGETS = {
+    'giao-thoi': 'offer-giao-thoi-dv',
+    'xuan-sac': 'offer-xuan-sac-dv'
+  };
+
   journeyCards.forEach((card) => {
-    card.addEventListener('click', () => selectZone(card.dataset.zone, true));
+    card.addEventListener('click', () => {
+      const zone = card.dataset.zone;
+      const targetId = OFFER_SCROLL_TARGETS[zone];
+      if (targetId) {
+        selectZone(zone, false);
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      } else {
+        selectZone(zone, true);
+      }
+    });
   });
 
   document.querySelectorAll('.kv-hotspot-zone, .kv-pad-dot').forEach((el) => {
@@ -409,7 +426,7 @@
       const t = TABLES[key];
       if (!t) return '';
       return `
-        <div class="offer-stage-block">
+        <div class="offer-stage-block" id="offer-${key}">
           <div class="offer-stage-title">${t.title}</div>
           <div class="table-stage-caption">
             <strong>${t.captionLeft}</strong>

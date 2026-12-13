@@ -1209,6 +1209,7 @@ a {
 
 .offer-stage-block {
   margin-bottom: 36px;
+  scroll-margin-top: 84px;
 }
 
 .offer-stage-block:last-child {
