@@ -10,6 +10,7 @@
         crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
         crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
@@ -378,6 +379,178 @@
             overflow-y: auto;
             padding-right: 4px;
         }
+
+        /* QR Code Generator Tab */
+        .qr-style-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .qr-style-option {
+            border: 1.5px solid var(--border-input);
+            border-radius: 14px;
+            padding: 14px 16px;
+            cursor: pointer;
+            background: #ffffff;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            user-select: none;
+        }
+
+        .qr-style-option:hover {
+            border-color: var(--accent-color);
+            background: #f8fbff;
+        }
+
+        .qr-style-option.active {
+            border-color: var(--accent-color);
+            background: #eef5ff;
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .qr-style-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #f0f2f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-title);
+            flex-shrink: 0;
+        }
+
+        .qr-style-option.active .qr-style-icon {
+            background: var(--accent-color);
+            color: #ffffff;
+        }
+
+        .qr-export-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .qr-field-box {
+            border: 1px solid var(--border-input);
+            border-radius: 12px;
+            padding: 8px 14px;
+            background: #ffffff;
+            transition: all 0.2s ease;
+        }
+
+        .qr-field-box:focus-within {
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 4px var(--accent-glow);
+        }
+
+        .qr-field-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-bottom: 2px;
+            display: block;
+        }
+
+        .qr-field-select {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: var(--text-title);
+            background: transparent;
+            padding: 2px 0;
+            cursor: pointer;
+        }
+
+        .qr-preview-box {
+            background: #f8f9fa;
+            border: 1px dashed var(--border-input);
+            border-radius: 18px;
+            min-height: 330px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+        }
+
+        #qr-preview-canvas {
+            width: 260px;
+            height: 260px;
+            max-width: 100%;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            display: none;
+        }
+
+        .btn-upload-logo {
+            width: 100%;
+            border: 1.5px solid var(--accent-color);
+            background: rgba(24, 119, 242, 0.06);
+            color: var(--accent-color);
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-upload-logo:hover {
+            background: rgba(24, 119, 242, 0.12);
+        }
+
+        .qr-logo-preview-bar {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: #f8f9fa;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 8px 12px;
+            margin-top: 10px;
+        }
+
+        .qr-logo-thumb {
+            width: 34px;
+            height: 34px;
+            object-fit: contain;
+            border-radius: 6px;
+            background: #ffffff;
+            border: 1px solid var(--card-border);
+            padding: 2px;
+        }
+
+        .qr-logo-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .qr-logo-slider-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 210px;
+        }
+
+        .qr-logo-slider-wrap input[type="range"] {
+            accent-color: var(--accent-color);
+            cursor: pointer;
+        }
     </style>
 </head>
 
@@ -424,6 +597,17 @@
                                 <path d="M3 2v4.586l7 7L14.586 9l-7-7H3zM2 2a1 1 0 0 1 1-1h4.586a1 1 0 0 1 .707.293l7 7a1 1 0 0 1 0 1.414l-4.586 4.586a1 1 0 0 1-1.414 0l-7-7A1 1 0 0 1 2 6.586V2z"/>
                                 <path d="M5.5 5a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zm0 1a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM1 7.086a1 1 0 0 1 .293-.707L8.75 1.5l1.414 1.414L3.414 9.686A1 1 0 0 1 2 9.586V7.086z"/>
                             </svg>Tag line
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="pill" href="#qrcode">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-qr-code me-2" viewBox="0 0 16 16">
+                                <path d="M2 2h2v2H2V2Z"/>
+                                <path d="M6 0v6H0V0h6ZM5 1H1v4h4V1ZM4 12H2v2h2v-2Z"/>
+                                <path d="M6 10v6H0v-6h6Zm-5 1v4h4v-4H1Zm11-9h2v2h-2V2Z"/>
+                                <path d="M10 0v6h6V0h-6Zm5 1v4h-4V1h4ZM8 1V0h1v2H8v2H7V1h1Zm0 5V4h1v2H8ZM6 8V7h1V6h1v2h1V7h5v1h-4v1H7V8H6Zm0 0v1H2V8H1v1H0V7h3v1h3Zm10 1h-1V7h1v2Zm-1 0h-1v2h2v-1h-1V9Zm-4 0h2v1h-1v1h-1V9Zm2 3v-1h-1v1h-1v1H9v1h3v-2h1Zm0 0h3v1h-2v1h-1v-2Zm-4-1v1h1v-1H7Z"/>
+                                <path d="M7 12h1v3h4v1H7v-4Zm9 2v2h-3v-1h2v-1h1Z"/>
+                            </svg>Tạo mã QR
                         </a>
                     </li>
                 </ul>
@@ -524,6 +708,140 @@
                                         <path d="M2 1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H9.5a1 1 0 0 0-1 1v7.293l2.646-2.647a.5.5 0 0 1 .708.708l-3.5 3.5a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L7.5 9.293V2a2 2 0 0 1 2-2H14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h2.5a.5.5 0 0 1 0 1H2z"/>
                                     </svg>Lưu dữ liệu
                                 </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- QR Code Tab -->
+                    <div id="qrcode" class="tab-pane fade">
+                        <h3 class="tab-title">Tạo mã QR từ liên kết</h3>
+                        <div class="tab-desc">Nhập đường dẫn (URL) hoặc nội dung bất kỳ để tạo mã QR, tuỳ chọn kiểu bo tròn góc và xuất ảnh PNG chất lượng cao.</div>
+
+                        <div class="row g-4 align-items-start">
+                            <div class="col-lg-6 d-flex flex-column gap-4">
+                                <div>
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <label for="qr-url-input" class="fw-semibold text-secondary">Đường dẫn (Link / Nội dung)</label>
+                                        <button type="button" class="btn btn-outline-danger btn-sm" id="btn-clear-qr">Xoá</button>
+                                    </div>
+                                    <input type="text" class="form-control" id="qr-url-input" placeholder="https://example.com" autocomplete="off">
+                                </div>
+
+                                <div>
+                                    <label class="fw-semibold text-secondary mb-2 d-block">Kiểu dáng mã QR</label>
+                                    <div class="qr-style-group">
+                                        <div class="qr-style-option active" data-qr-style="square">
+                                            <div class="qr-style-icon">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                                                    <path d="M0 0h7v7H0V0zm1 1v5h5V1H1zm8-1h7v7H9V0zm1 1v5h5V1h-5zM0 9h7v7H0V9zm1 1v5h5v-5H1zm8-1h2v2H9V9zm4 0h3v2h-3V9zm-4 4h3v3H9v-3zm4 1h3v2h-3v-2z"/>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold text-dark" style="font-size: 0.92rem;">Không bo góc</div>
+                                                <div class="text-muted" style="font-size: 0.78rem;">Cạnh vuông sắc nét</div>
+                                            </div>
+                                        </div>
+                                        <div class="qr-style-option" data-qr-style="rounded">
+                                            <div class="qr-style-icon">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                                                    <rect x="0.5" y="0.5" width="6" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                                                    <rect x="2.2" y="2.2" width="2.6" height="2.6" rx="0.8"/>
+                                                    <rect x="9.5" y="0.5" width="6" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                                                    <rect x="11.2" y="2.2" width="2.6" height="2.6" rx="0.8"/>
+                                                    <rect x="0.5" y="9.5" width="6" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                                                    <rect x="2.2" y="11.2" width="2.6" height="2.6" rx="0.8"/>
+                                                    <circle cx="10.8" cy="10.8" r="1.3"/>
+                                                    <circle cx="14.2" cy="10.8" r="1.3"/>
+                                                    <circle cx="10.8" cy="14.2" r="1.3"/>
+                                                    <circle cx="14.2" cy="14.2" r="1.3"/>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold text-dark" style="font-size: 0.92rem;">Bo tròn góc</div>
+                                                <div class="text-muted" style="font-size: 0.78rem;">Mềm mại, hiện đại</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="fw-semibold text-secondary mb-2 d-block">Logo ở giữa mã QR (Tuỳ chọn)</label>
+                                    <input type="file" id="qr-logo-input" accept="image/png, image/jpeg, image/webp, image/svg+xml" class="d-none">
+                                    <button type="button" class="btn-upload-logo" id="btn-upload-qr-logo">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-download" viewBox="0 0 16 16">
+                                            <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                                            <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+                                        </svg>
+                                        Tải Lên Hình Ảnh
+                                    </button>
+                                    <div class="text-muted mt-1" style="font-size: 0.8rem;">Các Định Dạng Tệp Được Hỗ Trợ: PNG, JPEG.</div>
+
+                                    <div class="qr-logo-preview-bar" id="qr-logo-preview-bar">
+                                        <div class="d-flex align-items-center gap-2 overflow-hidden">
+                                            <img id="qr-logo-thumb" class="qr-logo-thumb" src="" alt="Logo preview">
+                                            <span id="qr-logo-filename" class="text-truncate fw-medium" style="font-size: 0.85rem; color: var(--text-title);"></span>
+                                        </div>
+                                        <button type="button" class="btn btn-outline-danger btn-sm flex-shrink-0" id="btn-remove-qr-logo">Xoá logo</button>
+                                    </div>
+
+                                    <div class="qr-logo-controls">
+                                        <div class="qr-logo-slider-wrap">
+                                            <label for="qr-logo-size" class="text-secondary fw-medium text-nowrap" style="font-size: 0.88rem;">Kích Thước Biểu Trưng</label>
+                                            <input type="range" class="form-range" id="qr-logo-size" min="12" max="32" value="22">
+                                        </div>
+                                        <div class="form-check form-switch m-0 d-flex align-items-center gap-2">
+                                            <input class="form-check-input m-0" type="checkbox" role="switch" id="qr-logo-bg" checked style="cursor: pointer;">
+                                            <label class="form-check-label text-secondary fw-medium text-nowrap" for="qr-logo-bg" style="font-size: 0.88rem; cursor: pointer;">Nền Biểu Trưng</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="fw-semibold text-secondary mb-2 d-block">Tuỳ chọn xuất file</label>
+                                    <div class="qr-export-grid mb-3">
+                                        <div class="qr-field-box">
+                                            <label class="qr-field-label" for="qr-export-format">Định dạng</label>
+                                            <select id="qr-export-format" class="qr-field-select">
+                                                <option value="png" selected>PNG</option>
+                                            </select>
+                                        </div>
+                                        <div class="qr-field-box">
+                                            <label class="qr-field-label" for="qr-export-size">Kích thước</label>
+                                            <select id="qr-export-size" class="qr-field-select">
+                                                <option value="200">200x200 px</option>
+                                                <option value="500">500x500 px</option>
+                                                <option value="1000" selected>1000x1000 px</option>
+                                                <option value="1500">1500x1500 px</option>
+                                                <option value="2000">2000x2000 px</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <button type="button" class="btn btn-primary w-100 justify-content-center" id="btn-download-qr" disabled>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-download me-2" viewBox="0 0 16 16">
+                                            <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                                            <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+                                        </svg>Tải xuống PNG
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6">
+                                <label class="fw-semibold text-secondary mb-2 d-block">Xem trước mã QR</label>
+                                <div class="qr-preview-box">
+                                    <canvas id="qr-preview-canvas"></canvas>
+                                    <div id="qr-empty-state" class="text-muted">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="currentColor" class="bi bi-qr-code mb-3 opacity-50" viewBox="0 0 16 16">
+                                            <path d="M2 2h2v2H2V2Z"/>
+                                            <path d="M6 0v6H0V0h6ZM5 1H1v4h4V1ZM4 12H2v2h2v-2Z"/>
+                                            <path d="M6 10v6H0v-6h6Zm-5 1v4h4v-4H1Zm11-9h2v2h-2V2Z"/>
+                                            <path d="M10 0v6h6V0h-6Zm5 1v4h-4V1h4ZM8 1V0h1v2H8v2H7V1h1Zm0 5V4h1v2H8ZM6 8V7h1V6h1v2h1V7h5v1h-4v1H7V8H6Zm0 0v1H2V8H1v1H0V7h3v1h3Zm10 1h-1V7h1v2Zm-1 0h-1v2h2v-1h-1V9Zm-4 0h2v1h-1v1h-1V9Zm2 3v-1h-1v1h-1v1H9v1h3v-2h1Zm0 0h3v1h-2v1h-1v-2Zm-4-1v1h1v-1H7Z"/>
+                                            <path d="M7 12h1v3h4v1H7v-4Zm9 2v2h-3v-1h2v-1h1Z"/>
+                                        </svg>
+                                        <div class="fw-semibold">Chưa có dữ liệu</div>
+                                        <div style="font-size: 0.85rem;">Nhập đường dẫn vào ô bên trái để tạo mã QR ngay lập tức.</div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1005,6 +1323,268 @@
             var toast = new bootstrap.Toast(toastEl);
             toast.show();
         }
+
+        // ==================== QR Code Generator Logic ====================
+        let currentQrStyle = 'square';
+        let currentQrLogoImg = null;
+
+        function drawRoundedRectPath(ctx, x, y, w, h, r) {
+            const radius = Math.min(r, w / 2, h / 2);
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + w - radius, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+            ctx.lineTo(x + w, y + h - radius);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+            ctx.lineTo(x + radius, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+
+        function isFinderModule(row, col, count) {
+            const inTopLeft = row < 7 && col < 7;
+            const inTopRight = row < 7 && col >= count - 7;
+            const inBottomLeft = row >= count - 7 && col < 7;
+            return inTopLeft || inTopRight || inBottomLeft;
+        }
+
+        function drawFinderPattern(ctx, x, y, cellSize, isRounded) {
+            const outerSize = cellSize * 7;
+            const innerCutSize = cellSize * 5;
+            const centerSize = cellSize * 3;
+
+            if (!isRounded) {
+                ctx.fillStyle = '#050505';
+                ctx.fillRect(x, y, outerSize, outerSize);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(x + cellSize, y + cellSize, innerCutSize, innerCutSize);
+                ctx.fillStyle = '#050505';
+                ctx.fillRect(x + cellSize * 2, y + cellSize * 2, centerSize, centerSize);
+            } else {
+                ctx.fillStyle = '#050505';
+                drawRoundedRectPath(ctx, x, y, outerSize, outerSize, cellSize * 1.8);
+                ctx.fill();
+
+                ctx.fillStyle = '#ffffff';
+                drawRoundedRectPath(ctx, x + cellSize, y + cellSize, innerCutSize, innerCutSize, cellSize * 1.2);
+                ctx.fill();
+
+                ctx.fillStyle = '#050505';
+                drawRoundedRectPath(ctx, x + cellSize * 2, y + cellSize * 2, centerSize, centerSize, cellSize * 0.85);
+                ctx.fill();
+            }
+        }
+
+        function renderQRCodeToCanvas(canvas, text, sizePx, isRounded, logoOptions = null) {
+            if (typeof qrcode === 'undefined') {
+                throw new Error('Thư viện QR chưa tải xong.');
+            }
+            qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+            const hasLogo = logoOptions && logoOptions.img;
+            const qr = qrcode(0, hasLogo ? 'H' : 'M');
+            qr.addData(text);
+            qr.make();
+
+            const moduleCount = qr.getModuleCount();
+            const quietZoneModules = 2;
+            const totalModules = moduleCount + quietZoneModules * 2;
+            const cellSize = sizePx / totalModules;
+            const offset = quietZoneModules * cellSize;
+
+            canvas.width = sizePx;
+            canvas.height = sizePx;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, sizePx, sizePx);
+
+            // Background
+            ctx.fillStyle = '#ffffff';
+            if (isRounded) {
+                drawRoundedRectPath(ctx, 0, 0, sizePx, sizePx, sizePx * 0.06);
+                ctx.fill();
+            } else {
+                ctx.fillRect(0, 0, sizePx, sizePx);
+            }
+
+            // Draw 3 finder patterns
+            drawFinderPattern(ctx, offset, offset, cellSize, isRounded);
+            drawFinderPattern(ctx, offset + (moduleCount - 7) * cellSize, offset, cellSize, isRounded);
+            drawFinderPattern(ctx, offset, offset + (moduleCount - 7) * cellSize, cellSize, isRounded);
+
+            // Draw data modules
+            ctx.fillStyle = '#050505';
+            for (let row = 0; row < moduleCount; row++) {
+                for (let col = 0; col < moduleCount; col++) {
+                    if (isFinderModule(row, col, moduleCount)) continue;
+                    if (!qr.isDark(row, col)) continue;
+
+                    const x = offset + col * cellSize;
+                    const y = offset + row * cellSize;
+
+                    if (!isRounded) {
+                        // Slight overlap prevents subpixel hairlines on scaled canvases
+                        ctx.fillRect(Math.floor(x), Math.floor(y), Math.ceil(cellSize), Math.ceil(cellSize));
+                    } else {
+                        const pad = cellSize * 0.06;
+                        const s = cellSize - pad * 2;
+                        drawRoundedRectPath(ctx, x + pad, y + pad, s, s, s * 0.36);
+                        ctx.fill();
+                    }
+                }
+            }
+
+            // Draw center logo if provided
+            if (hasLogo) {
+                const img = logoOptions.img;
+                const scalePercent = logoOptions.scale || 22;
+                const maxLogoBox = (moduleCount * cellSize) * (scalePercent / 100);
+                const imgRatio = (img.naturalWidth || img.width) / (img.naturalHeight || img.height || 1);
+
+                let drawW = maxLogoBox;
+                let drawH = maxLogoBox;
+                if (imgRatio > 1) {
+                    drawH = maxLogoBox / imgRatio;
+                } else if (imgRatio < 1) {
+                    drawW = maxLogoBox * imgRatio;
+                }
+
+                const imgX = (sizePx - drawW) / 2;
+                const imgY = (sizePx - drawH) / 2;
+
+                if (logoOptions.hasBg) {
+                    const bgPad = maxLogoBox * 0.14;
+                    const bgX = imgX - bgPad;
+                    const bgY = imgY - bgPad;
+                    const bgW = drawW + bgPad * 2;
+                    const bgH = drawH + bgPad * 2;
+
+                    ctx.fillStyle = '#ffffff';
+                    if (isRounded) {
+                        drawRoundedRectPath(ctx, bgX, bgY, bgW, bgH, Math.min(bgW, bgH) * 0.18);
+                        ctx.fill();
+                    } else {
+                        ctx.fillRect(bgX, bgY, bgW, bgH);
+                    }
+                }
+
+                ctx.drawImage(img, imgX, imgY, drawW, drawH);
+            }
+        }
+
+        function getQrLogoOptions() {
+            return {
+                img: currentQrLogoImg,
+                scale: parseInt($('#qr-logo-size').val(), 10) || 22,
+                hasBg: $('#qr-logo-bg').is(':checked')
+            };
+        }
+
+        function updateQRPreview() {
+            const text = $('#qr-url-input').val().trim();
+            const canvas = document.getElementById('qr-preview-canvas');
+            const emptyState = $('#qr-empty-state');
+            const downloadBtn = $('#btn-download-qr');
+
+            if (!text) {
+                canvas.style.display = 'none';
+                emptyState.show();
+                downloadBtn.prop('disabled', true);
+                return;
+            }
+
+            try {
+                const isRounded = currentQrStyle === 'rounded';
+                renderQRCodeToCanvas(canvas, text, 600, isRounded, getQrLogoOptions());
+                canvas.style.borderRadius = isRounded ? '16px' : '0px';
+                canvas.style.display = 'block';
+                emptyState.hide();
+                downloadBtn.prop('disabled', false);
+            } catch (err) {
+                canvas.style.display = 'none';
+                emptyState.show();
+                downloadBtn.prop('disabled', true);
+                showToast('Nội dung quá dài hoặc không thể tạo mã QR.', false);
+            }
+        }
+
+        $(document).ready(function () {
+            $('#qr-url-input').on('input', updateQRPreview);
+
+            $('#btn-clear-qr').on('click', function () {
+                $('#qr-url-input').val('').focus();
+                updateQRPreview();
+            });
+
+            $('.qr-style-option').on('click', function () {
+                $('.qr-style-option').removeClass('active');
+                $(this).addClass('active');
+                currentQrStyle = $(this).data('qr-style');
+                updateQRPreview();
+            });
+
+            $('#btn-upload-qr-logo').on('click', function () {
+                $('#qr-logo-input').click();
+            });
+
+            $('#qr-logo-input').on('change', function (e) {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = function (ev) {
+                    const img = new Image();
+                    img.onload = function () {
+                        currentQrLogoImg = img;
+                        $('#qr-logo-thumb').attr('src', ev.target.result);
+                        $('#qr-logo-filename').text(file.name);
+                        $('#qr-logo-preview-bar').css('display', 'flex');
+                        updateQRPreview();
+                        showToast('Đã thêm logo vào mã QR!');
+                    };
+                    img.onerror = function () {
+                        showToast('Không thể đọc tệp hình ảnh này.', false);
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+
+            $('#btn-remove-qr-logo').on('click', function () {
+                currentQrLogoImg = null;
+                $('#qr-logo-input').val('');
+                $('#qr-logo-preview-bar').hide();
+                updateQRPreview();
+            });
+
+            $('#qr-logo-size').on('input', updateQRPreview);
+            $('#qr-logo-bg').on('change', updateQRPreview);
+
+            $('#btn-download-qr').on('click', function () {
+                const text = $('#qr-url-input').val().trim();
+                if (!text) return;
+
+                const sizePx = parseInt($('#qr-export-size').val(), 10) || 1000;
+                const isRounded = currentQrStyle === 'rounded';
+
+                try {
+                    const exportCanvas = document.createElement('canvas');
+                    renderQRCodeToCanvas(exportCanvas, text, sizePx, isRounded, getQrLogoOptions());
+
+                    const dataUrl = exportCanvas.toDataURL('image/png');
+                    const link = document.createElement('a');
+                    link.download = `qr-code-${sizePx}x${sizePx}.png`;
+                    link.href = dataUrl;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+
+                    showToast(`Đã tải xuống mã QR (${sizePx}x${sizePx} px)!`);
+                } catch (err) {
+                    showToast('Không thể xuất ảnh PNG. Vui lòng thử lại.', false);
+                }
+            });
+        });
     </script>
 </body>
 
