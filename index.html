@@ -1,388 +1,264 @@
-<body style="zoom: 1.2;">
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giao thời Xuân Sắc — Hành trình 2.5D &amp; Đặc quyền MDmedical 2026–2027</title>
+  <meta name="description" content="Khám phá bản đồ hành trình 2.5D Giao thời Xuân Sắc của MDmedical: Chặng Giao thời - Rõ tâm chuyển vận, Hộ chiếu thông hành Passport và Chặng Xuân sắc - Rạng rỡ cát tường." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <header class="topbar" id="topbar">
+    <a href="#map-hanh-trinh" class="brand-lockup">
+      <span class="brand-wordmark">MDmedical<sup>®</sup></span>
+      <span class="brand-divider"></span>
+      <span class="brand-campaign">Giao thời Xuân Sắc</span>
+    </a>
+    <nav class="nav-links" aria-label="Điều hướng chính">
+      <a href="#map-hanh-trinh">Bản đồ Hành trình</a>
+      <a href="#passport">Hộ chiếu Passport</a>
+      <a href="#uu-dai">Ưu đãi &amp; Quà tặng</a>
+    </nav>
+    <a href="#dang-ky" class="btn-primary">Nhận Passport ngay</a>
+  </header>
 
-    <h1>Thần số học</h1>
-    <button id="clear">Xóa</button>
-    </br>
-    <label>
-        Tên
-    </label>
-    <input id="name" value="Nguyễn Minh ĐỨc" />
-    </br>
-    <label>
-        Ngày sinh
-    </label>
+  <!-- 2.5D INTERACTIVE KV JOURNEY HERO -->
+  <section class="hero-25d" id="map-hanh-trinh" aria-label="Bản đồ hành trình 2.5D Giao thời Xuân Sắc">
+    <div class="petals-layer" id="petals-layer" aria-hidden="true"></div>
 
-    <input id="date" value="29-06-1992">
-    </br>
-    <button id="cal">Tính</button>
-    </br>
-    <div> <label>Đường đời: </label><label id="valDuongDoi"></label></div>
-    <div> <label>Sứ mệnh: </label><label id="valSuMenh"></label></div>
-    <div> <label>Linh hồn: </label><label id="valLinhHon"></label></div>
-    <div> <label>Nhân Cách: </label><label id="valNhanCach"></label></div>
-    <div> <label>Trưởng Thành: </label><label id="valTruongThanh"></label></div>
-    <div> <label>Cân bằng: </label><label id="valCanBang"></label></div>
-    <div> <label>Ngày sinh: </label><label id="valNgaySinh"></label></div>
-    <div> <label>Liên kết ĐĐ-SM: </label><label id="valddsm"></label></div>
-    <div> <label>Liên kết Linh hồn - Nhân cách: </label><label id="vallhnc"></label></div>
-    <div> <label>Thiếu: </label><label id="valThieu"></label></div>
-    <div> <label>Đam mê: </label><label id="valDamMe"></label></div>
-    <div> <label>----------------------</label></div>
-    <div> <label>----------------------</label></div>
-    <div> <label>Năm </label> <input id="nam" type="number" value="2023"> <label><label id="valNamInput"></label>:
-        </label>
-        <label id="valNam"></label>
+    <div class="container hero-layout">
+      <!-- Left: Campaign Story + Interactive Waypoint Journey -->
+      <div class="hero-copy">
+        <div class="hero-eyebrow">✦ Hành trình chăm sóc da đón Tết 2026–2027</div>
+        <h1 class="hero-title">Giao thời Xuân Sắc</h1>
+        <p class="hero-slogan">Chủ động chuyển mình — Sẵn sàng khởi sắc</p>
+
+        <div class="hero-badges">
+          <span class="kv-pill">Ưu đãi tới <strong>20%</strong> CNC</span>
+          <span class="kv-pill">Quà tặng đến <strong>15 Triệu</strong></span>
+          <span class="kv-pill">Đến hết <strong>03/02/2027</strong></span>
+        </div>
+
+        <div class="journey-cards" role="navigation" aria-label="Chọn vùng trên bản đồ">
+          <button class="j-card" data-zone="giao-thoi" type="button">
+            <span class="j-card-left">
+              <span class="j-card-icon">⏳</span>
+              <span>
+                <span class="j-card-title">Chặng Giao thời</span>
+                <span class="j-card-sub">Rõ tâm chuyển vận • 01/12 – 25/12/2026</span>
+              </span>
+            </span>
+            <span class="j-card-arrow">Xem ưu đãi →</span>
+          </button>
+
+          <button class="j-card" data-zone="passport" type="button">
+            <span class="j-card-left">
+              <span class="j-card-icon">🛂</span>
+              <span>
+                <span class="j-card-title">Hộ chiếu thông hành Passport</span>
+                <span class="j-card-sub">Tích đủ 8 dấu ghi nhận → Mở khóa Đặc quyền Xuân sắc</span>
+              </span>
+            </span>
+            <span class="j-card-arrow">Xem thể lệ →</span>
+          </button>
+
+          <button class="j-card" data-zone="xuan-sac" type="button">
+            <span class="j-card-left">
+              <span class="j-card-icon">🌸</span>
+              <span>
+                <span class="j-card-title">Chặng Xuân sắc</span>
+                <span class="j-card-sub">Rạng rỡ cát tường • 25/12/2026 – 03/02/2027</span>
+              </span>
+            </span>
+            <span class="j-card-arrow">Xem ưu đãi →</span>
+          </button>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn-primary" id="btn-next-stop" type="button">Đi tới trạm tiếp theo →</button>
+          <a href="#uu-dai" class="btn-secondary">Xem toàn bộ bảng ưu đãi</a>
+        </div>
+      </div>
+
+      <!-- Right: Embedded Gilded Interactive Journey Map (from localhost:4173 / map-embed.html) -->
+      <div class="map-stage-wrap">
+        <div class="map-embed-frame" style="background: transparent; border: none; box-shadow: none;">
+          <iframe
+            id="gilded-map-frame"
+            src="map-embed.html?v=3"
+            title="Bản đồ Hành trình Giao thời Xuân Sắc MDmedical"
+            allowtransparency="true"
+            loading="eager"
+          ></iframe>
+        </div>
+      </div>
     </div>
-    <div> <label>Tháng </label> <input id="thang" type="number" value="4"> <label><label id="valInputThang"></label>:
-        </label>
-        <label id="valThang"></label>
+  </section>
+
+  <!-- SLIDE-OVER ZONE DETAIL DRAWER -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="zone-drawer" id="zone-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <button class="drawer-close" id="drawer-close" aria-label="Đóng chi tiết" type="button">×</button>
+      <span class="drawer-badge" id="drawer-badge">CHẶNG 1</span>
+      <h2 class="drawer-title" id="drawer-title">Chặng Giao thời</h2>
+      <p class="drawer-subtitle" id="drawer-subtitle">Rõ tâm chuyển vận • 01/12 – 25/12/2026</p>
     </div>
-    <div> <label>----------------------</label></div>
-    <div> <label>Chặng 1: (<label class="valchangC1"></label>): </label><label id="valChang1"></label></div>
-    <div> <label>Chặng 2: (<label class="valchangC2"></label>): </label><label id="valChang2"></label></div>
-    <div> <label>Chặng 3: (<label class="valchangC3"></label>): </label><label id="valChang3"></label></div>
-    <div> <label>Chặng 4: (<label class="valchangC4"></label>): </label><label id="valChang4"></label></div>
-    <div> <label>----------------------</label></div>
-    <div> <label>Thách thức 1: (<label class="valchangC1"></label>): </label><label id="valThachThuc1"></label></div>
-    <div> <label>Thách thức 2: (<label class="valchangC2"></label>): </label><label id="valThachThuc2"></label></div>
-    <div> <label>Thách thức 3: (<label class="valchangC3"></label>): </label><label id="valThachThuc3"></label></div>
-    <div> <label>Thách thức 4: (<label class="valchangC4"></label>): </label><label id="valThachThuc4"></label></div>
-    <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
-    <link rel="stylesheet" href="/resources/demos/style.css">
-    <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
-    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
-    <script>$('#date').datepicker({ dateFormat: 'dd-mm-yy' }).val();</script>
-    <script>
-        $(document).ready(function () {
+    <div class="drawer-body" id="drawer-body"></div>
+    <div class="drawer-footer">
+      <a href="#dang-ky" class="btn-primary" id="drawer-cta">Đăng ký nhận ưu đãi chặng này</a>
+      <button class="btn-secondary" id="drawer-next-zone" type="button">Chặng tiếp →</button>
+    </div>
+  </aside>
 
-            // clear();
-            function clear() {
-                $('#date').datepicker({ dateFormat: 'dd-mm-yy' }).val("")
-                $("#name").val("");
-                $("#valDuongDoi").empty();
-                $("#valSuMenh").empty();
-                $("#nam").val((new Date()).getFullYear());
-                $("#valNamInput").html((new Date()).getFullYear());
-                $("#thang").val((new Date()).getMonth() + 1);
-                $("#valInputThang").html((new Date()).getMonth() + 1);
-                $("#valSuMenh").empty();
-                $("#valLinhHon").empty();
-                $("#valNhanCach").empty();
-                $("#valTruongThanh").empty();
-                $("#valCanBang").empty();
-                $("#valNgaySinh").empty();
-                $("#valddsm").empty();
-                $("#vallhnc").empty();
-                $("#valThieu").empty();
-                $("#valDamMe").empty();
+  <!-- SECTION 1: EASY-TO-UNDERSTAND PASSPORT EXPLAINER + INTERACTIVE SIMULATOR -->
+  <section class="section" id="passport">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Nhận Passport Giao thời</span>
+        <h2 class="section-title">Cơ chế ghi nhận Passport</h2>
+        <p class="section-desc">
+          Thay vì làm đẹp rời rạc sát Tết, MDmedical thiết kế hành trình 2 chặng cùng cuốn <strong>Hộ chiếu thông hành Passport</strong> giúp bạn chủ động chăm da đúng nhịp và mở khóa ưu đãi cao nhất.
+        </p>
+      </div>
 
-                $("#valNam").empty();
-                $("#valThang").empty();
+      <div class="privilege-grid">
+        <div class="steps-card">
+          <div class="step-row">
+            <div class="step-num">01</div>
+            <div>
+              <h3>Nhận Hộ chiếu thông hành Passport</h3>
+              <p>Khách hàng được bác sĩ đánh giá nền da (mụn, thô sần, nhạy cảm, sắc tố, lão hóa, lỗ chân lông), chọn mục tiêu cá nhân và cấp Passport (bản giấy tại cơ sở hoặc đồng bộ online).</p>
+            </div>
+          </div>
 
-                $("#valChang1").empty();
-                $("#valChang2").empty();
-                $("#valChang3").empty();
-                $("#valChang4").empty();
-                $("#valThachThuc1").empty();
-                $("#valThachThuc2").empty();
-                $("#valThachThuc3").empty();
-                $("#valThachThuc4").empty();
-                $(".valchangC1").empty();
-                $(".valchangC2").empty();
-                $(".valchangC3").empty();
-                $(".valchangC4").empty();
-            }
+          <div class="step-row">
+            <div class="step-num">02</div>
+            <div>
+              <h3>Tích đủ 8 dấu ghi nhận ở Chặng Giao thời</h3>
+              <p>Mỗi dịch vụ bạn thực hiện sẽ được đóng dấu trực tiếp vào Hộ chiếu thông hành Passport theo quy đổi rõ ràng:</p>
+              <div class="stamp-rules-inline">
+                <div class="stamp-rule-box">
+                  <strong>4 dấu / 1 dịch vụ</strong>
+                  <span>Dịch vụ Công nghệ cao (chỉ cần 2 dịch vụ = đủ 8 dấu)</span>
+                </div>
+                <div class="stamp-rule-box">
+                  <strong>2 dấu / 1 dịch vụ</strong>
+                  <span>Dịch vụ Chăm sóc da (không sử dụng công nghệ cao)</span>
+                </div>
+              </div>
+            </div>
+          </div>
 
-            $("#cal").click(function () {
-                cal();
-            });
-            $("#clear").click(function () {
-                clear();
-            });
+          <div class="step-row">
+            <div class="step-num">03</div>
+            <div>
+              <h3>Mở khóa Đặc quyền Xuân sắc (Ưu đãi tới 20% • Quà đến 15 Triệu)</h3>
+              <p>Khi hoàn thành đủ tối thiểu <strong>8 dấu</strong> ở Chặng Giao thời, đội ngũ MDmedical kiểm tra và mở khóa ngay Đặc quyền Xuân sắc với mức ưu đãi cao nhất cho các công nghệ trẻ hóa, nâng cơ, căng bóng đón Tết.</p>
+            </div>
+          </div>
 
-            function getNumber(number, listNumberReturn) {
-                if (number <= 9 || listNumberReturn.indexOf(number) > -1) {
-                    return number;
-                } else {
-                    let stringN = number.toString();
-                    var total = 0;
-                    for (var i = 0; i < stringN.length; i++) {
-                        total = total + stringN[i] * 1;
-                    }
-                    return getNumber(total, listNumberReturn)
-                }
-            }
-            var nDuongDoi = 0;
-            function calDuongDoi() {
-                var dateString = $('#date').datepicker({ dateFormat: 'dd-mm-yy' }).val();
-                dateString = dateString.split("-");
-                let totalCal = 0;
-                for (let i = 0; i < dateString.length; i++) {
-                    let nameL1 = dateString[i].toString();
-                    // let total1N = 0;
-                    // if ([11, 22].includes(nameL1 * 1)) {
-                    //     total1N = nameL1 * 1;
-                    // } else {
-                    //     for (var j = 0; j < nameL1.length; j++) {
-                    //         total1N = total1N + nameL1[j] * 1;
-                    //     }
-                    // }
-                    totalCal = totalCal + getNumber(nameL1*1, [11, 22]);
-                }
-                nDuongDoi = (getNumber(totalCal, [11, 22, 33]))
-                $("#valDuongDoi").html(nDuongDoi);
-            }
-            var nSuMenh = 0;
-            function calSuMenh() {
-                var a = $("#name").val();
-                a = removeVietnameseTones(a);
-                var nameString = a.toUpperCase();
-                var nameL = nameString.split(" ").filter(x => x != '');
-                let totalCal = 0;
-                for (let i = 0; i < nameL.length; i++) {
-                    let nameL1 = nameL[i];
-                    let total1N = 0;
-                    for (var j = 0; j < nameL1.length; j++) {
-                        total1N = total1N + dataNumberChar[nameL1[j]];
-                    }
-                    totalCal = totalCal + getNumber(total1N, [11, 22, 33]);
-                }
-                nSuMenh = getNumber(totalCal, [11, 22, 33]);
-                $("#valSuMenh").html(nSuMenh);
-            }
-            var nLinhHon = 0;
-            var nNhanCach = 0;
-            function calLinhhonVaNhanCach() {
-                var a = $("#name").val();
-                a = removeVietnameseTones(a);
-                var nameString = a.toUpperCase();
-                var nameL = nameString.split(" ").filter(x => x != '');
-                let totalLinhHon = 0;
-                let totalNhanCach = 0;
-                for (let i = 0; i < nameL.length; i++) {
-                    let nameL1 = nameL[i];
-                    let n1LinhHone = 0;
-                    let n1NhanCach = 0;
-                    for (var j = 0; j < nameL1.length; j++) {
-                        let char = nameL1[j];
-                        if (nguyenAm.includes(char)) {
-                            n1LinhHone = n1LinhHone + dataNumberChar[nameL1[j]];
-                        } else if (char === "Y") {
-                            if (j === 0 && nameL1[j + 1] && nguyenAm.includes(nameL1[j + 1])) {
-                                n1NhanCach = n1NhanCach + dataNumberChar[nameL1[j]];
-                            } else if (nameL1[j + 1] && nameL1[j - 1] && nguyenAm.includes(nameL1[j + 1]) && nguyenAm.includes(nameL1[j - 1])) {
-                                n1NhanCach = n1NhanCach + dataNumberChar[nameL1[j]];
-                            } else {
-                                n1LinhHone = n1LinhHone + dataNumberChar[nameL1[j]];
-                            }
-                        } else {
-                            n1NhanCach = n1NhanCach + dataNumberChar[nameL1[j]];
-                        }
-                    }
-                    totalLinhHon = totalLinhHon + getNumber(n1LinhHone, [11, 22, 33]);
-                    totalNhanCach = totalNhanCach + getNumber(n1NhanCach, [11, 22, 33]);
-                }
-                nLinhHon = getNumber(totalLinhHon, [11, 22, 33]);
-                nNhanCach = getNumber(totalNhanCach, [11, 22, 33]);
-                $("#valLinhHon").html(nLinhHon);
-                $("#valNhanCach").html(nNhanCach);
-            }
+          <div class="flex-note-box">
+            <strong>💡 Cơ chế Tích dấu Linh hoạt (Nếu chưa kịp tích đủ 8 dấu):</strong> Bạn vẫn có thể sử dụng <strong>1 dịch vụ công nghệ cao bất kỳ</strong> và nhận ưu đãi theo các chương trình đang có tại MDmedical với mức <strong>tối đa 15%</strong> (không tham gia tích điểm từ chương trình).
+          </div>
+        </div>
 
-            function calTruongThanh() {
-                $("#valTruongThanh").html(getNumber(nDuongDoi + nSuMenh, [11, 22, 33]));
-            }
-            function calCanBang() {
-                var a = $("#name").val();
-                a = removeVietnameseTones(a);
-                var nameString = a.toUpperCase();
-                var nameL = nameString.split(" ").filter(x => x != '');
-                let totalCanBang = 0;
+        <!-- Interactive Velvet Passport Simulator -->
+        <div class="passport-simulator">
+          <div>
+            <div class="passport-top">
+              <div>
+                <div class="p-label">HỘ CHIẾU THÔNG HÀNH PASSPORT</div>
+                <h3>Giao thời Xuân Sắc</h3>
+              </div>
+              <div class="passport-counter">
+                <div class="big-count"><span id="sim-count">0</span>/8</div>
+                <span>dấu ghi nhận</span>
+              </div>
+            </div>
 
-                for (let i = 0; i < nameL.length; i++) {
-                    let nameL1 = nameL[i];
-                    totalCanBang = totalCanBang + dataNumberChar[nameL1[0]];
-                }
-                var nCanBang = getNumber(totalCanBang, [11, 22, 33]);
-                $("#valCanBang").html(nCanBang);
+            <div class="passport-stamp-note" id="sim-stamp-note" hidden>
+              Hoàn thành 1 dịch vụ công nghệ cao để được +4 dấu hoặc dịch vụ chăm sóc da để được +2 dấu
+            </div>
 
-            }
-            function calddsm() {
-                let data = Math.abs(nDuongDoi - nSuMenh);
-                $("#valddsm").html(getNumber(data, [11, 22, 33]));
-            }
-            function callhnc() {
-                let data = Math.abs(nLinhHon - nNhanCach);
-                $("#vallhnc").html(getNumber(data, [11, 22, 33]));
-            }
-            function calNgaySinh() {
-                var dateString = $('#date').datepicker({ dateFormat: 'dd-mm-yy' }).val();
-                dateString = dateString.split("-");
+            <div class="stamp-slots" id="sim-slots" aria-label="8 ô dấu Passport">
+              <div class="stamp-slot">1</div>
+              <div class="stamp-slot">2</div>
+              <div class="stamp-slot">3</div>
+              <div class="stamp-slot">4</div>
+              <div class="stamp-slot">5</div>
+              <div class="stamp-slot">6</div>
+              <div class="stamp-slot">7</div>
+              <div class="stamp-slot">8</div>
+            </div>
 
-                let nameL1 = dateString[0].toString();
-                let total1N = 0;
-                for (var j = 0; j < nameL1.length; j++) {
-                    total1N = total1N + nameL1[j] * 1;
-                }
+            <div class="passport-status-banner" id="sim-status">
+              Chạm các nút bên dưới để thử tính số dịch vụ cần thiết để mở khóa <strong>Đặc quyền Xuân sắc (20%)</strong>!
+            </div>
+          </div>
 
+          <div class="sim-controls">
+            <button class="sim-btn" id="btn-add-hitech" type="button">+1 Dịch vụ Công nghệ cao (+4 dấu)</button>
+            <button class="sim-btn" id="btn-add-care" type="button">+1 Dịch vụ Chăm sóc da (+2 dấu)</button>
+            <button class="sim-reset" id="btn-sim-reset" type="button">Đặt lại Passport về 0 dấu</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-                $("#valNgaySinh").html(getNumber(total1N, [11, 22, 33]));
-            }
-            function calThieu() {
-                var list = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-                var a = $("#name").val();
-                a = removeVietnameseTones(a);
-                var nameString = a.toUpperCase();
-                var nameL = nameString.split(" ").filter(x => x != '').join("");
-                for (let i = 0; i < nameL.length; i++) {
-                    const num = dataNumberChar[nameL[i]];
-                    if (list.indexOf(num) >= 0) {
-                        list = list.filter(x => x != num);
-                    }
-                }
-                $("#valThieu").html(list.join(", "));
-            }
-            function calDamMe() {
-                var list = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-                var listN = [];
-                for (let i = 0; i < list.length; i++) {
-                    const element = list[i];
-                    listN.push({ num: element, count: 0 });
-                }
-                var a = $("#name").val();
-                a = removeVietnameseTones(a);
-                var nameString = a.toUpperCase();
-                var nameL = nameString.split(" ").filter(x => x != '').join("");
-                for (let i = 0; i < nameL.length; i++) {
-                    const num = dataNumberChar[nameL[i]];
-                    let index = listN.findIndex(x => x.num === num);
-                    listN[index].count = listN[index].count + 1;
-                }
-                listN.sort(function (a, b) {
-                    return b.count - a.count;
-                });
-                let listT = [];
-                let max = listN[0].count;
-                for (let i = 0; i < listN.length; i++) {
-                    if (max === listN[i].count) {
-                        listT.push(listN[i].num)
-                    } else {
-                        break;
-                    }
-                }
-                $("#valDamMe").html(listT.join(", "));
-            }
+  <!-- SECTION 2: SLIDE-STYLE PROMOTIONS TABLES -->
+  <section class="section" id="uu-dai">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Ưu đãi &amp; Quà tặng</span>
+        <h2 class="section-title">Chi tiết Ưu đãi &amp; Quà tặng 02 Chặng</h2>
+        <p class="section-desc">
+          Theo dõi nhanh toàn bộ bảng giá niêm yết, chính sách ưu đãi và giá trị quà tặng của Chặng Giao thời và Chặng Xuân sắc.
+        </p>
+      </div>
 
-            function cal() {
-                calDuongDoi();
-                calSuMenh();
-                calLinhhonVaNhanCach();
-                calTruongThanh();
-                calCanBang();
-                calddsm();
-                callhnc();
-                calNgaySinh();
-                calThieu();
-                calDamMe();
-                calNam();
-                calNam();
-                calThang();
-                calChang();
-                valThachThuc();
-                // var a = $("#name").val();
-                // alert(removeVietnameseTones(a));
-            }
-            var nNam = 0;
-            function calNam() {
-                var dateString = $('#date').datepicker({ dateFormat: 'dd-mm-yy' }).val();
-                dateString = dateString.split("-");
-                dateString[2] = $("#nam").val();
-                let totalCal = 0;
-                for (let i = 0; i < dateString.length; i++) {
-                    let nameL1 = dateString[i].toString();
-                    let total1N = 0;
-                    for (var j = 0; j < nameL1.length; j++) {
-                        total1N = total1N + nameL1[j] * 1;
-                    }
-                    totalCal = totalCal + getNumber(total1N, [11, 22, 33]);
-                }
-                nNam = (getNumber(totalCal, []))
-                $("#valNam").html(nNam);
-            }
+      <div class="tabs-bar" role="tablist">
+        <button class="tab-btn active" data-tab="giao-thoi-dv" type="button">⏳ Chặng Giao thời – Dịch vụ</button>
+        <button class="tab-btn" data-tab="giao-thoi-sp" type="button">🎁 Chặng Giao thời – Sản phẩm</button>
+        <button class="tab-btn" data-tab="xuan-sac-dv" type="button">🌸 Chặng Xuân sắc – Dịch vụ CNC</button>
+      </div>
 
-            function calThang() {
-                let thang = $("#thang").val();
-                let nThang = (getNumber(nNam + thang * 1, [11, 22, 33]))
-                $("#valThang").html(nThang);
-            }
+      <div id="offers-table-container"></div>
+    </div>
+  </section>
 
-            function calChang() {
-                //nDuongDoi
-                let c1 = 36 - (getNumber(nDuongDoi, [])) * 1
-                $(".valchangC1").html(`0-${c1}`);
-                $(".valchangC2").html(`${c1}-${c1 + 9}`);
-                $(".valchangC3").html(`${c1 + 9}-${c1 + 18}`);
-                $(".valchangC4").html(`${c1 + 18}-hết`);
-                var dateString = $('#date').datepicker({ dateFormat: 'dd-mm-yy' }).val();
-                dateString = dateString.split("-");
-                let cc1 = (getNumber(getNumber(dateString[0], []) * 1 + getNumber(dateString[1], []) * 1, [])) * 1;
-                $("#valChang1").html(cc1);
-                let cc2 = (getNumber(getNumber(dateString[0], []) * 1 + getNumber(dateString[2], []) * 1, [])) * 1;
-                $("#valChang2").html(cc2);
-                let cc3 = (getNumber(getNumber(cc1, []) * 1 + getNumber(cc2, []) * 1, [])) * 1;
-                $("#valChang3").html(cc3);
-                let cc4 = (getNumber(getNumber(dateString[1], []) * 1 + getNumber(dateString[2], []) * 1, [])) * 1;
-                $("#valChang4").html(cc4);
-            }
+  <!-- SECTION 3: BOOKING & QR CODE -->
+  <section class="section" id="dang-ky">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <h2>Ghi dấu Hành trình Xuân sắc ngay hôm nay</h2>
+        </div>
 
-            function valThachThuc() {
-                //nDuongDoi
-                var dateString = $('#date').datepicker({ dateFormat: 'dd-mm-yy' }).val();
-                dateString = dateString.split("-");
-                let cc1 = (getNumber(Math.abs(getNumber(dateString[0], []) * 1 - getNumber(dateString[1], []) * 1, []))) * 1;
-                $("#valThachThuc1").html(cc1);
-                let cc2 = (getNumber(Math.abs(getNumber(dateString[0], []) * 1 - getNumber(dateString[2], []) * 1, []))) * 1;
-                $("#valThachThuc2").html(cc2);
-                let cc3 = (getNumber(Math.abs(getNumber(cc1, []) * 1 - getNumber(cc2, []) * 1, []))) * 1;
-                $("#valThachThuc3").html(cc3);
-                let cc4 = (getNumber(Math.abs(getNumber(dateString[1], []) * 1 - getNumber(dateString[2], []) * 1, []))) * 1;
-                $("#valThachThuc4").html(cc4);
-            }
-        });
+        <div class="qr-panel">
+          <a href="https://zalo.me/app/link/zggv9lmat0" target="_blank" rel="noopener noreferrer" class="btn-gold cta-book-btn">Đặt lịch ngay</a>
+          <div class="contact-info">
+            <div>📞 <strong>Hotline:</strong> 024 35 668 168 | 0971 668 168 | 0896 668 168 | 0826 668 168</div>
+            <div>📍 <strong>CS1:</strong> Số 7, Ngõ 64, Phố Lê Trọng Tấn, P. Phương Liệt, Hà Nội</div>
+            <div>📍 <strong>CS2:</strong> Số 137 Thủy Nguyên, KĐT Ecopark, Hưng Yên</div>
+            <div>🗓️ <strong>Thời gian áp dụng:</strong> Đến hết ngày 03/02/2027</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <footer class="footer">
+    <div class="container">
+      <strong>MDmedical® — Trung tâm chăm sóc da tổng thể</strong> • Chiến dịch Giao thời Xuân Sắc 2026–2027 • Lưu ý: Kế hoạch chăm sóc thực tế được cá nhân hóa theo đánh giá chuyên môn của bác sĩ.
+    </div>
+  </footer>
 
-        function removeVietnameseTones(str) {
-            str = str.replace(/à|á|ạ|ả|ã|â|ầ|ấ|ậ|ẩ|ẫ|ă|ằ|ắ|ặ|ẳ|ẵ/g, "a");
-            str = str.replace(/è|é|ẹ|ẻ|ẽ|ê|ề|ế|ệ|ể|ễ/g, "e");
-            str = str.replace(/ì|í|ị|ỉ|ĩ/g, "i");
-            str = str.replace(/ò|ó|ọ|ỏ|õ|ô|ồ|ố|ộ|ổ|ỗ|ơ|ờ|ớ|ợ|ở|ỡ/g, "o");
-            str = str.replace(/ù|ú|ụ|ủ|ũ|ư|ừ|ứ|ự|ử|ữ/g, "u");
-            str = str.replace(/ỳ|ý|ỵ|ỷ|ỹ/g, "y");
-            str = str.replace(/đ/g, "d");
-            str = str.replace(/À|Á|Ạ|Ả|Ã|Â|Ầ|Ấ|Ậ|Ẩ|Ẫ|Ă|Ằ|Ắ|Ặ|Ẳ|Ẵ/g, "A");
-            str = str.replace(/È|É|Ẹ|Ẻ|Ẽ|Ê|Ề|Ế|Ệ|Ể|Ễ/g, "E");
-            str = str.replace(/Ì|Í|Ị|Ỉ|Ĩ/g, "I");
-            str = str.replace(/Ò|Ó|Ọ|Ỏ|Õ|Ô|Ồ|Ố|Ộ|Ổ|Ỗ|Ơ|Ờ|Ớ|Ợ|Ở|Ỡ/g, "O");
-            str = str.replace(/Ù|Ú|Ụ|Ủ|Ũ|Ư|Ừ|Ứ|Ự|Ử|Ữ/g, "U");
-            str = str.replace(/Ỳ|Ý|Ỵ|Ỷ|Ỹ/g, "Y");
-            str = str.replace(/Đ/g, "D");
-            // Some system encode vietnamese combining accent as individual utf-8 characters
-            // Một vài bộ encode coi các dấu mũ, dấu chữ như một kí tự riêng biệt nên thêm hai dòng này
-            str = str.replace(/\u0300|\u0301|\u0303|\u0309|\u0323/g, ""); // ̀ ́ ̃ ̉ ̣  huyền, sắc, ngã, hỏi, nặng
-            str = str.replace(/\u02C6|\u0306|\u031B/g, ""); // ˆ ̆ ̛  Â, Ê, Ă, Ơ, Ư
-            // Remove extra spaces
-            // Bỏ các khoảng trắng liền nhau
-            str = str.replace(/ + /g, " ");
-            str = str.trim();
-            // Remove punctuations
-            // Bỏ dấu câu, kí tự đặc biệt
-            str = str.replace(/!|@|%|\^|\*|\(|\)|\+|\=|\<|\>|\?|\/|,|\.|\:|\;|\'|\"|\&|\#|\[|\]|~|\$|_|`|-|{|}|\||\\/g, " ");
-            return str;
-        }
-        var dataNumberChar = {
-            A: 1, J: 1, S: 1, B: 2, K: 2, T: 2, C: 3, L: 3, U: 3, D: 4,
-            M: 4, V: 4, E: 5, N: 5, W: 5, F: 6, O: 6, X: 6, G: 7, P: 7, Y: 7, H: 8,
-            Q: 8, Z: 8, I: 9, R: 9
-        };
-        var nguyenAm = ["A", "E", "O", "I", "U"]
-    </script>
+  <script src="app.js?v=3"></script>
 </body>
+</html>
