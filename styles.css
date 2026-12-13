@@ -1207,6 +1207,28 @@ a {
   box-shadow: var(--shadow-glow);
 }
 
+.offer-stage-block {
+  margin-bottom: 36px;
+}
+
+.offer-stage-block:last-child {
+  margin-bottom: 0;
+}
+
+.offer-stage-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--crimson-bright), var(--burgundy));
+  color: var(--white);
+  font-size: 0.94rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-glow);
+}
+
 .table-stage-caption {
   display: flex;
   justify-content: space-between;
@@ -1464,5 +1486,17 @@ a {
   .passport-simulator,
   .cta-box {
     padding: 22px 18px;
+  }
+  .promo-table {
+    min-width: 0;
+    font-size: 0.82rem;
+  }
+  .promo-table thead th,
+  .promo-table tbody td {
+    padding: 10px 8px;
+  }
+  .offer-stage-title {
+    font-size: 0.86rem;
+    padding: 8px 16px;
   }
 }

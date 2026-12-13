@@ -10,41 +10,44 @@
 (function () {
   const TABLES = {
     'giao-thoi-dv': {
+      title: '⏳ Chặng Giao thời – Dịch vụ',
       captionLeft: 'CHẶNG GIAO THỜI — RÕ TÂM CHUYỂN VẬN (01/12 – 25/12/2026)',
       captionRight: 'Tích dấu: Công nghệ cao = 4 dấu • Chăm sóc da = 2 dấu',
-      headers: ['Dịch vụ / Gói dịch vụ', 'Giá niêm yết', 'Chính sách ưu đãi', 'Giá trị quà tặng'],
+      headers: ['Dịch vụ / Gói dịch vụ', 'Chính sách ưu đãi', 'Giá trị quà tặng'],
       rows: [
-        ['05 buổi điều trị mụn', '3.250.000đ', 'Tặng 1 buổi Peel (MD1O, MD1S) hoặc 1 buổi Tinh khiết da (MDAS)', '950.000đ (>20% combo)'],
-        ['Plasma 10 phút', '1.200.000đ', 'Tặng thêm 2 phút Plasma', 'Tương đương 20% thời lượng'],
-        ['03 buổi SkinNeedler', '45.000.000đ', 'Giảm 20% & Tặng 1 bộ kit chăm sóc sau SkinNeedler', '9.000.000đ + 3.500.000đ'],
-        ['05 buổi Dưỡng Collagen', '6.250.000đ', 'Tặng 1 buổi MD3', '2.000.000đ'],
-        ['10 buổi Dưỡng Collagen', '12.500.000đ', 'Tặng 2 buổi Oxygen', '4.000.000đ'],
-        ['KH mới – Khám + chăm sóc da mụn + Plasma 2 phút', 'Tới 1.490.000đ', '990.000đ / buổi đầu tiên', '500.000đ']
+        ['05 buổi điều trị mụn', 'Tặng 1 buổi Peel (MD1O, MD1S) hoặc 1 buổi Tinh khiết da (MDAS)', '950.000đ (>20% combo)'],
+        ['Plasma 10 phút', 'Tặng thêm 2 phút Plasma', 'Tương đương 20% thời lượng'],
+        ['03 buổi SkinNeedler', 'Giảm 20% & Tặng 1 bộ kit chăm sóc sau SkinNeedler', '9.000.000đ + 3.500.000đ'],
+        ['05 buổi Dưỡng Collagen', 'Tặng 1 buổi MD3', '2.000.000đ'],
+        ['10 buổi Dưỡng Collagen', 'Tặng 2 buổi Oxygen', '4.000.000đ'],
+        ['KH mới – Khám + chăm sóc da mụn + Plasma 2 phút', '990.000đ / buổi đầu tiên', '500.000đ']
       ]
     },
     'giao-thoi-sp': {
+      title: '🎁 Chặng Giao thời – Sản phẩm',
       captionLeft: 'CHẶNG GIAO THỜI — ƯU ĐÃI SẢN PHẨM CHĂM SÓC TẠI NHÀ',
       captionRight: 'Áp dụng đồng hành cùng liệu trình Chặng Giao thời',
-      headers: ['Sản phẩm / Gói sản phẩm', 'Giá niêm yết', 'Chính sách ưu đãi', 'Giá trị quà tặng'],
+      headers: ['Sản phẩm / Gói sản phẩm', 'Chính sách ưu đãi', 'Giá trị quà tặng'],
       rows: [
-        ['Enzyme Foam – Tẩy tế bào chết', '400.000đ / 5 gói', 'Mua 5 gói tặng 1 gói', '80.000đ'],
-        ['Smoothing Double Peel 200ml (tẩy tế bào chết body)', '2.030.000đ', 'Tặng Velvet Illusion Lipstick (3.5g, nhiều màu lựa chọn)', 'Quà tặng son cao cấp'],
-        ['Enzyme Foam Powder hộp 20 gói (tẩy tế bào chết vật lý cho mặt)', '1.728.000đ', 'Tặng Purity Roll-on Forte 10ml (con lăn vùng mụn)', '1.089.000đ'],
-        ['Bộ sản phẩm sau điều trị > Trên 5 triệu', 'Hóa đơn > 5 triệu', 'Tặng Mineral Lacquer Gloss 2C Candied Strawberry 4.5ml', '1.067.000đ'],
-        ['Bộ sản phẩm sau điều trị > Trên 10 triệu', 'Hóa đơn > 10 triệu', 'Tặng Smoothing Double Peel 200ml (tẩy tế bào chết body)', '2.030.000đ']
+        ['Enzyme Foam – Tẩy tế bào chết', 'Mua 5 gói tặng 1 gói', '80.000đ'],
+        ['Smoothing Double Peel 200ml (tẩy tế bào chết body)', 'Tặng Velvet Illusion Lipstick (3.5g, nhiều màu lựa chọn)', 'Quà tặng son cao cấp'],
+        ['Enzyme Foam Powder hộp 20 gói (tẩy tế bào chết vật lý cho mặt)', 'Tặng Purity Roll-on Forte 10ml (con lăn vùng mụn)', '1.089.000đ'],
+        ['Bộ sản phẩm sau điều trị > Trên 5 triệu', 'Tặng Mineral Lacquer Gloss 2C Candied Strawberry 4.5ml', '1.067.000đ'],
+        ['Bộ sản phẩm sau điều trị > Trên 10 triệu', 'Tặng Smoothing Double Peel 200ml (tẩy tế bào chết body)', '2.030.000đ']
       ]
     },
     'xuan-sac-dv': {
+      title: '🌸 Chặng Xuân sắc – Dịch vụ CNC',
       captionLeft: 'CHẶNG XUÂN SẮC — RẠNG RỠ CÁT TƯỜNG (25/12/2026 – 03/02/2027)',
       captionRight: 'Mở khóa tối đa 20% khi đủ 8 dấu (hoặc tối đa 15% theo cơ chế linh hoạt)',
-      headers: ['Dịch vụ / Gói dịch vụ', 'Giá niêm yết', 'Chính sách ưu đãi', 'Giá trị ưu đãi / Quà tặng'],
+      headers: ['Dịch vụ / Gói dịch vụ', 'Chính sách ưu đãi', 'Giá trị ưu đãi / Quà tặng'],
       rows: [
-        ['MesoJet', '10.000.000đ', 'Giảm 20%', '8.000.000đ (giá sau ưu đãi)'],
-        ['HIFU', '35 – 45 triệu', 'Giảm 20%', 'Theo giá trị thực tế liệu trình'],
-        ['05 buổi Vega', '35.000.000đ', 'Mua 5 tặng 1', '7.000.000đ'],
-        ['05 buổi Ultrasound', '30.000.000đ', 'Mua 5 tặng 1', '6.000.000đ'],
-        ['B.A.P', '15.000.000đ', 'Giảm 20%', '3.000.000đ'],
-        ['B.A.P 4 buổi', '60.000.000đ', 'Mua 3 tặng 1', '15.000.000đ']
+        ['MesoJet', 'Giảm 20%', '8.000.000đ (giá sau ưu đãi)'],
+        ['HIFU', 'Giảm 20%', 'Theo giá trị thực tế liệu trình'],
+        ['05 buổi Vega', 'Mua 5 tặng 1', '7.000.000đ'],
+        ['05 buổi Ultrasound', 'Mua 5 tặng 1', '6.000.000đ'],
+        ['B.A.P', 'Giảm 20%', '3.000.000đ'],
+        ['B.A.P 4 buổi', 'Mua 3 tặng 1', '15.000.000đ']
       ]
     }
   };
@@ -117,14 +120,25 @@
   // =========================================================
   function buildTableHtml(headers, rows, compact = false) {
     const thead = headers.map((h) => `<th>${h}</th>`).join('');
-    const tbody = rows.map((r) => `
-      <tr>
-        <td class="col-name">${r[0]}</td>
-        <td class="col-price">${r[1]}</td>
-        <td class="col-perk">${r[2]}</td>
-        ${r[3] !== undefined ? `<td class="col-value">${r[3]}</td>` : ''}
-      </tr>
-    `).join('');
+    const tbody = rows.map((r) => {
+      if (r.length === 3) {
+        return `
+          <tr>
+            <td class="col-name">${r[0]}</td>
+            <td class="col-perk">${r[1]}</td>
+            <td class="col-value">${r[2]}</td>
+          </tr>
+        `;
+      }
+      return `
+        <tr>
+          <td class="col-name">${r[0]}</td>
+          <td class="col-price">${r[1]}</td>
+          <td class="col-perk">${r[2]}</td>
+          ${r[3] !== undefined ? `<td class="col-value">${r[3]}</td>` : ''}
+        </tr>
+      `;
+    }).join('');
     return `
       <div class="table-scroll">
         <table class="promo-table ${compact ? 'compact' : ''}">
@@ -384,31 +398,30 @@
   });
 
   // =========================================================
-  // MAIN SECTION SLIDE-STYLE PROMOTION TABLES
+  // MAIN SECTION SLIDE-STYLE PROMOTION TABLES (ALL STAGES)
   // =========================================================
   const tableContainer = document.getElementById('offers-table-container');
-  const tabBtns = document.querySelectorAll('.tab-btn');
 
-  function renderOffersTab(tabKey) {
-    const t = TABLES[tabKey];
-    if (!t || !tableContainer) return;
-    tableContainer.innerHTML = `
-      <div class="table-stage-caption">
-        <strong>${t.captionLeft}</strong>
-        <span>${t.captionRight}</span>
-      </div>
-      ${buildTableHtml(t.headers, t.rows, false)}
-    `;
+  function renderAllOffers() {
+    if (!tableContainer) return;
+    const stageKeys = ['giao-thoi-dv', 'giao-thoi-sp', 'xuan-sac-dv'];
+    tableContainer.innerHTML = stageKeys.map((key) => {
+      const t = TABLES[key];
+      if (!t) return '';
+      return `
+        <div class="offer-stage-block">
+          <div class="offer-stage-title">${t.title}</div>
+          <div class="table-stage-caption">
+            <strong>${t.captionLeft}</strong>
+            <span>${t.captionRight}</span>
+          </div>
+          ${buildTableHtml(t.headers, t.rows, false)}
+        </div>
+      `;
+    }).join('');
   }
 
-  tabBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      tabBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderOffersTab(btn.dataset.tab);
-    });
-  });
-  renderOffersTab('giao-thoi-dv');
+  renderAllOffers();
 
   // =========================================================
   // TOPBAR SCROLL & BOOKING FORM
