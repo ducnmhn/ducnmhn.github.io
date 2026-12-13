@@ -147,28 +147,21 @@ function getCandySVG(colorIdx, special) {
   let specialOverlay = '';
   if (special === 'striped-h') {
     specialOverlay = `
-      <g opacity="0.92">
-        <rect x="8" y="18" width="48" height="4.5" rx="2.2" fill="#FFFFFF"/>
-        <rect x="8" y="29.8" width="48" height="4.5" rx="2.2" fill="#FFE8A3"/>
-        <rect x="8" y="41.5" width="48" height="4.5" rx="2.2" fill="#FFFFFF"/>
-        <path d="M12 32 L19 27 L19 37 Z M52 32 L45 27 L45 37 Z" fill="#FFFFFF" stroke="#740D2A" stroke-width="1"/>
+      <g opacity="0.82">
+        <rect x="10" y="18.5" width="44" height="4" rx="2" fill="#FFFFFF"/>
+        <rect x="10" y="30" width="44" height="4" rx="2" fill="#FFFFFF"/>
+        <rect x="10" y="41.5" width="44" height="4" rx="2" fill="#FFFFFF"/>
       </g>`;
   } else if (special === 'striped-v') {
     specialOverlay = `
-      <g opacity="0.92">
-        <rect x="18" y="8" width="4.5" height="48" rx="2.2" fill="#FFFFFF"/>
-        <rect x="29.8" y="8" width="4.5" height="48" rx="2.2" fill="#FFE8A3"/>
-        <rect x="41.5" y="8" width="4.5" height="48" rx="2.2" fill="#FFFFFF"/>
-        <path d="M32 12 L27 19 L37 19 Z M32 52 L27 45 L37 45 Z" fill="#FFFFFF" stroke="#740D2A" stroke-width="1"/>
+      <g opacity="0.82">
+        <rect x="18.5" y="10" width="4" height="44" rx="2" fill="#FFFFFF"/>
+        <rect x="30" y="10" width="4" height="44" rx="2" fill="#FFFFFF"/>
+        <rect x="41.5" y="10" width="4" height="44" rx="2" fill="#FFFFFF"/>
       </g>`;
   } else if (special === 'wrapped') {
     specialOverlay = `
-      <g>
-        <rect x="27.5" y="6" width="9" height="52" rx="3" fill="#FFE8A3" opacity="0.88" stroke="#740D2A" stroke-width="1"/>
-        <rect x="6" y="27.5" width="52" height="9" rx="3" fill="#FFE8A3" opacity="0.88" stroke="#740D2A" stroke-width="1"/>
-        <circle cx="32" cy="32" r="8.5" fill="#FFFFFF" stroke="#B81251" stroke-width="2"/>
-        <path d="M32 25.5 L34 30 L38.5 32 L34 34 L32 38.5 L30 34 L25.5 32 L30 30 Z" fill="#B81251"/>
-      </g>`;
+      <rect x="5" y="5" width="54" height="54" rx="16" fill="none" stroke="#FFE8A3" stroke-width="2.5" stroke-dasharray="6 4" opacity="0.9"/>`;
   }
 
   return `
@@ -256,6 +249,13 @@ class CandyGame {
     modal?.addEventListener('click', (e) => {
       if (e.target === modal) closeModal();
     });
+
+    // Prevent mobile browser swipe-back / pull-to-refresh / scroll when dragging on board
+    const preventNativeTouch = (e) => {
+      if (e.cancelable) e.preventDefault();
+    };
+    this.boardFrame?.addEventListener('touchstart', preventNativeTouch, { passive: false });
+    this.boardFrame?.addEventListener('touchmove', preventNativeTouch, { passive: false });
 
     // Pointer (Mouse + Touch) swipe & tap handling
     this.gridEl.addEventListener('pointerdown', (e) => this.onPointerDown(e));

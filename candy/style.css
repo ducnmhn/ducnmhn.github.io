@@ -61,6 +61,7 @@
 
 html, body {
   min-height: 100%;
+  overscroll-behavior: none;
 }
 
 body {
@@ -351,6 +352,8 @@ a {
     0 20px 50px rgba(116, 13, 42, 0.16),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
   transition: transform 0.12s ease;
+  touch-action: none;
+  overscroll-behavior: none;
 }
 
 .board-frame.shake {
@@ -382,6 +385,7 @@ a {
   grid-template-rows: repeat(8, var(--cell-size));
   width: 100%;
   height: 100%;
+  touch-action: none;
 }
 
 .cell {
@@ -392,6 +396,7 @@ a {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  touch-action: none;
 }
 
 .cell.alt {
@@ -471,88 +476,27 @@ a {
   100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
 }
 
-/* Striped Candy: Glowing directional shimmer + aura */
+/* Striped Candy: Clean subtle glow only */
 .candy.special-striped-h,
 .candy.special-striped-v {
-  filter: drop-shadow(0 0 8px rgba(255, 232, 163, 0.85));
+  filter: drop-shadow(0 2px 5px rgba(116, 13, 42, 0.28));
 }
 
-.candy.special-striped-h::after,
-.candy.special-striped-v::after {
-  content: '';
-  position: absolute;
-  inset: 4%;
-  border-radius: 14px;
-  pointer-events: none;
-  z-index: 3;
-}
-
-.candy.special-striped-h::after {
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.65) 50%, transparent 100%);
-  background-size: 200% 100%;
-  animation: stripeShimmerH 1.6s linear infinite;
-}
-
-.candy.special-striped-v::after {
-  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.65) 50%, transparent 100%);
-  background-size: 100% 200%;
-  animation: stripeShimmerV 1.6s linear infinite;
-}
-
-@keyframes stripeShimmerH {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
-
-@keyframes stripeShimmerV {
-  0% { background-position: 0 200%; }
-  100% { background-position: 0 -200%; }
-}
-
-/* Wrapped Candy: Royal gilded aura + pulsing double glow */
-.candy.special-wrapped {
-  filter: drop-shadow(0 0 11px rgba(217, 169, 98, 0.95));
-  animation: wrappedPulse 1.4s ease-in-out infinite alternate;
-}
-
+/* Wrapped Candy: Clean golden frame around the candy (no extra clutter) */
 .candy.special-wrapped::before {
   content: '';
   position: absolute;
-  inset: -4px;
-  border-radius: 18px;
+  inset: -3px;
+  border-radius: 16px;
   border: 2.5px solid #FFE8A3;
-  box-shadow:
-    0 0 16px rgba(255, 224, 130, 0.95),
-    inset 0 0 12px rgba(255, 255, 255, 0.8);
-  animation: wrappedAura 1.4s ease-in-out infinite alternate;
+  box-shadow: 0 0 10px rgba(217, 169, 98, 0.85);
+  animation: wrappedAura 1.5s ease-in-out infinite alternate;
   z-index: 3;
 }
 
-.candy.special-wrapped::after {
-  content: '✦';
-  position: absolute;
-  font-size: 0.9rem;
-  color: #FFFDF5;
-  text-shadow: 0 0 8px #B81251, 0 0 4px #FFE8A3;
-  top: -3px;
-  right: -1px;
-  z-index: 4;
-  animation: sparkleTwinkle 1s ease-in-out infinite alternate;
-}
-
-@keyframes wrappedPulse {
-  from { transform: scale(0.97); }
-  to { transform: scale(1.05); }
-}
-
 @keyframes wrappedAura {
-  from { transform: scale(0.95); opacity: 0.78; }
-  to { transform: scale(1.08); opacity: 1; }
-}
-
-@keyframes sparkleTwinkle {
-  from { transform: scale(0.85) rotate(-10deg); opacity: 0.75; }
-  to { transform: scale(1.2) rotate(12deg); opacity: 1; }
+  from { transform: scale(0.97); opacity: 0.82; }
+  to { transform: scale(1.04); opacity: 1; }
 }
 
 /* Color Bomb (Ngọc Ngũ Sắc): Rotating prismatic halo */
